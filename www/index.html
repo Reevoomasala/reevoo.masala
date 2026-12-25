@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reevoo Masala</title>
+<meta name="claude:search" content="A spice shop app in Gujarati, Hindi and English. Shoppers pick masala packs from a round spice box, fill a cart and send the order on WhatsApp. The shopkeeper opens a PIN-locked ledger for sales, credit, stock and products. Turmeric yellow with chilli red; a storefront and khata book in one.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Baloo+Bhai+2:wght@600;700&family=Mukta+Vaani:wght@400;500;700&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0f0c);--ink:light-dark(#35100c,#fbeedd);--soft:light-dark(#76504a,#cfae9f);--line:light-dark(#ecdcd3,#47291f);--panel:light-dark(#fff3cf,#2d1a13);--haldi:light-dark(#f8b90f,#c98a00);--on:#35100c;--red:light-dark(#b9151b,#ff8573);--btn:#b9151b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Mukta Vaani",Mukta,"Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,.big{font-family:"Baloo Bhai 2","Baloo 2","Noto Sans Gujarati","Noto Sans Devanagari",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(34px,8vw,50px);line-height:1.05}h2{font-size:25px}h3{font-size:19px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--panel);color:var(--ink);cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.main{background:var(--btn);color:#fff}.wide{width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+label{display:block;font-weight:500}label>input,label>textarea,label>select{margin-top:4px;font-weight:400}
+.wrap{max-width:1080px;margin:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+.stack{display:grid;gap:14px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.soft{color:var(--soft)}.small{font-size:14px}.red{color:var(--red)}
+.grow{flex:1 1 140px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--haldi);color:var(--on);padding-top:env(safe-area-inset-top,0px)}
+.bar{max-width:1080px;margin:auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font:700 23px/1 "Baloo Bhai 2",sans-serif}
+.langs{display:flex}.langs button{background:none;color:var(--on);padding:6px 10px;font-weight:500;border-radius:8px}.langs [aria-pressed=true]{background:var(--on);color:#fff}
+</style>
+<header><div class="bar"><span class="logo">Reevoo Masala</span><div class="langs" role="group" aria-label="Language"><button data-lang="0">ગુ</button><button data-lang="1">हि</button><button data-lang="2">EN</button></div></div></header>
+<style>
+.hero{background:var(--haldi);color:var(--on)}
+.hero>div{max-width:1080px;margin:auto;padding:12px 16px 30px;display:grid;gap:14px;align-items:center;justify-items:center;text-align:center}
+.hero svg{width:min(100%,390px);display:block}.hero p{font-size:17px;max-width:36ch;margin-top:8px}
+.bowl{cursor:pointer}.bowl:focus-visible{outline:none}.bowl:focus-visible .rim{stroke:#b9151b;stroke-width:5}
+@media(min-width:680px){.hero>div{grid-template-columns:1fr 1fr;text-align:left;justify-items:start}.hero svg{justify-self:end}}
+.goods{display:grid;gap:0 36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:16px}
+.item svg{width:84px;display:block}.pack{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:50px}
+.step{display:inline-flex;align-items:center;background:var(--panel);border-radius:10px}.step button{width:44px;padding:0;font-size:21px;background:none}.step b{min-width:22px;text-align:center}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav a{flex:1;max-width:180px;min-height:64px;display:grid;place-content:center;justify-items:center;color:var(--soft);text-decoration:none;font-size:14px;font-weight:500;position:relative}
+nav a[aria-current=page]{color:var(--red);font-weight:700}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav i{position:absolute;top:5px;left:calc(50% + 7px);background:var(--btn);color:#fff;font:700 13px/19px sans-serif;min-width:19px;border-radius:10px;padding:0 5px;text-align:center}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px;background:var(--haldi);color:var(--on);padding:20px;border-radius:14px}.figs .big{font-size:31px;font-weight:700}
+.tabs{display:flex;overflow-x:auto;gap:6px}.tabs button{flex:none;background:none}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+dialog{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(520px,calc(100vw - 24px));max-height:88dvh;padding:20px;overflow:auto}dialog::backdrop{background:#1c0f0cb0}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;min-height:52px;z-index:9}#toast button{background:none;color:inherit;text-decoration:underline}
+</style>
+<main id="view"></main>
+<nav id="nav"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+{
+// GitHub build aa line ma catalog.json nu address muke chhe, jethi navo bhav badha grahak ne male.
+const REMOTE='__CATALOG_URL__';
+const KEY='reevoo-v1';
+const SAMPLE={sample:true,shop:{wa:'',phone:'',address:'',about:''},products:[
+{id:'haldar',n:['હળદર','हल्दी','Turmeric'],c:'#f0a500',packs:[[100,40],[250,95]]},
+{id:'marchu',n:['કાશ્મીરી મરચું','कश्मीरी मिर्च','Kashmiri chilli'],c:'#c3171d',packs:[[100,75],[250,180]]},
+{id:'dhanajeeru',n:['ધાણાજીરું','धनिया-जीरा','Coriander cumin'],c:'#a77b3b',packs:[[100,45],[250,105]]},
+{id:'garam',n:['ગરમ મસાલો','गरम मसाला','Garam masala'],c:'#6d3a20',packs:[[50,60],[100,115]]},
+{id:'cha',n:['ચાનો મસાલો','चाय मसाला','Tea masala'],c:'#94602f',packs:[[50,70],[100,135]]},
+{id:'pavbhaji',n:['પાવભાજી મસાલો','पाव भाजी मसाला','Pav bhaji masala'],c:'#d9531e',packs:[[50,45],[100,85]]},
+{id:'undhiyu',n:['ઊંધિયાનો મસાલો','उंधियू मसाला','Undhiyu masala'],c:'#6f8a2e',packs:[[50,50],[100,95]]}
+].map(p=>({...p,packs:p.packs.map(([g,price])=>({g,price,stock:20}))}))};
+const W={
+shop:['દુકાન','दुकान','Shop'],cart:['ઓર્ડર','ऑर्डर','Order'],brand:['અમારા વિશે','हमारे बारे में','About'],khata:['હિસાબ','हिसाब','Ledger'],
+hero:['રસોડાનો મસાલા ડબ્બો','रसोई का मसालदान','Your kitchen spice box'],heroP:['ડબ્બામાંથી મસાલો પસંદ કરો, WhatsApp પર ઓર્ડર મોકલો.','डिब्बे से मसाला चुनें, WhatsApp पर ऑर्डर भेजें।','Pick a masala from the box and send your order on WhatsApp.'],
+all:['બધા મસાલા','सभी मसाले','All masalas'],find:['મસાલો શોધો','मसाला खोजें','Find a masala'],none:['કંઈ મળ્યું નથી.','कुछ नहीं मिला।','Nothing found.'],
+sample:['નમૂનાના મસાલા અને ભાવ','नमूने के मसाले और दाम','Sample products and prices'],add:['ઉમેરો','जोड़ें','Add'],out:['સ્ટોકમાં નથી','स्टॉक में नहीं','Out of stock'],
+empty:['હજી કોઈ મસાલો ઉમેર્યો નથી.','अभी कोई मसाला नहीं जोड़ा।','No masala added yet.'],go:['મસાલા જુઓ','मसाले देखें','See masalas'],
+total:['કુલ','कुल','Total'],name:['નામ','नाम','Name'],addr:['સરનામું','पता','Address'],note:['નોંધ','नोट','Note'],
+send:['WhatsApp પર ઓર્ડર મોકલો','WhatsApp पर ऑर्डर भेजें','Send order on WhatsApp'],sendP:['WhatsApp ખુલે પછી ત્યાં મોકલો બટન દબાવો.','WhatsApp खुलने पर वहाँ भेजें बटन दबाएँ।','WhatsApp opens with the order. Press send there.'],
+noWa:['દુકાનનો WhatsApp નંબર હજી ઉમેર્યો નથી. ઓર્ડર કૉપિ કરીને મોકલી શકો છો.','दुकान का WhatsApp नंबर अभी नहीं जुड़ा है। ऑर्डर कॉपी करके भेज सकते हैं।','The shop has not added its WhatsApp number yet. You can copy the order and send it.'],
+copy:['ઓર્ડર કૉપિ કરો','ऑर्डर कॉपी करें','Copy order'],copied:['કૉપિ થયું','कॉपी हो गया','Copied'],nocopy:['કૉપિ ન થયું. લખાણ પસંદ કરીને કૉપિ કરો.','कॉपी नहीं हुआ। टेक्स्ट चुनकर कॉपी करें।','Could not copy. Select the text and copy it.'],
+clear:['ઓર્ડર ખાલી કરો','ऑर्डर खाली करें','Clear order'],undo:['પાછું લાવો','वापस लाएँ','Undo'],cleared:['ઓર્ડર ખાલી થયો','ऑर्डर खाली हुआ','Order cleared'],
+aboutH:['રીવુ મસાલા','रीवू मसाला','Reevoo Masala'],aboutP:['રોજની રસોઈના મસાલા, ઘરે બેઠા ઓર્ડર કરો.','रोज़ की रसोई के मसाले, घर बैठे ऑर्डर करें।','Everyday cooking masalas, ordered from home.'],
+contact:['સંપર્ક','संपर्क','Contact'],noContact:['દુકાનદાર અહીં ફોન અને સરનામું ઉમેરશે.','दुकानदार यहाँ फ़ोन और पता जोड़ेंगे।','The shopkeeper will add a phone number and address here.'],phone:['ફોન','फ़ोन','Phone'],
+how:['ઓર્ડર કેવી રીતે કરવો','ऑर्डर कैसे करें','How to order'],h1:['મસાલો અને વજન પસંદ કરો','मसाला और वज़न चुनें','Choose the masala and pack size'],h2:['નામ અને સરનામું લખો','नाम और पता लिखें','Write your name and address'],h3:['WhatsApp પર ઓર્ડર મોકલો','WhatsApp पर ऑर्डर भेजें','Send the order on WhatsApp'],
+priv:['તમારું નામ અને સરનામું આ ફોનમાં જ રહે છે. ઓર્ડર મોકલો ત્યારે જ WhatsApp દ્વારા દુકાનને મળે છે.','आपका नाम और पता इसी फ़ोन में रहता है। ऑर्डर भेजने पर ही WhatsApp से दुकान को मिलता है।','Your name and address stay on this phone. The shop receives them only when you send an order on WhatsApp.'],
+keeper:['દુકાનદાર માટે','दुकानदार के लिए','For the shopkeeper'],newPin:['હિસાબ માટે 4 આંકડાનો PIN બનાવો','हिसाब के लिए 4 अंकों का PIN बनाएँ','Create a 4-digit PIN for the ledger'],pinP:['PIN યાદ રાખજો. ભૂલી જાઓ તો તે પાછો મેળવી શકાતો નથી.','PIN याद रखें। भूलने पर वापस नहीं मिलेगा।','Remember this PIN. It cannot be recovered.'],enter:['PIN લખો','PIN लिखें','Enter PIN'],open:['ખોલો','खोलें','Open'],bad:['PIN ખોટો છે.','PIN गलत है।','That PIN is wrong.'],four:['4 આંકડા લખો.','4 अंक लिखें।','Enter 4 digits.'],lock:['લૉક કરો','लॉक करें','Lock'],
+today:['આજનું વેચાણ','आज की बिक्री','Sales today'],month:['આ મહિનાનું વેચાણ','इस महीने की बिक्री','Sales this month'],due:['બાકી ઉધાર','बाकी उधार','Credit due'],low:['ઓછો સ્ટોક','कम स्टॉक','Low stock'],
+sales:['વેચાણ','बिक्री','Sales'],credit:['ઉધાર','उधार','Credit'],stock:['સ્ટોક','स्टॉक','Stock'],products:['મસાલા','मसाले','Products'],settings:['દુકાનની વિગત','दुकान की जानकारी','Shop details'],
+newSale:['નવું વેચાણ','नई बिक्री','New sale'],noSales:['પહેલું વેચાણ ઉમેરો, એટલે અહીં હિસાબ દેખાશે.','पहली बिक्री जोड़ें, हिसाब यहाँ दिखेगा।','Add your first sale and the ledger starts here.'],cust:['ગ્રાહકનું નામ','ग्राहक का नाम','Customer name'],disc:['છૂટ (₹)','छूट (₹)','Discount (₹)'],paid:['મળેલા પૈસા (₹)','मिले पैसे (₹)','Money received (₹)'],full:['ખાલી રાખો તો પૂરા પૈસા મળ્યા ગણાશે','खाली रखने पर पूरा भुगतान माना जाएगा','Leave empty if paid in full'],save:['સાચવો','सहेजें','Save'],cancel:['રદ કરો','रद्द करें','Cancel'],
+pick:['ઓછામાં ઓછો એક મસાલો ઉમેરો.','कम से कम एक मसाला जोड़ें।','Add at least one masala.'],needName:['ઉધાર માટે ગ્રાહકનું નામ લખો.','उधार के लिए ग्राहक का नाम लिखें।','Credit needs a customer name.'],badNum:['રકમ બરાબર લખો.','राशि सही लिखें।','Check the amount.'],
+walk:['ગ્રાહક','ग्राहक','Customer'],del:['કાઢી નાખો','हटाएँ','Delete'],deleted:['કાઢી નાખ્યું','हटा दिया','Deleted'],saved:['સાચવ્યું','सहेजा','Saved'],noDue:['કોઈ ઉધાર બાકી નથી.','कोई उधार बाकी नहीं।','No credit is due.'],receive:['પૈસા મળ્યા','पैसे मिले','Received'],amt:['રકમ (₹)','राशि (₹)','Amount (₹)'],
+packets:['પેકેટ','पैकेट','packs'],addP:['નવો મસાલો','नया मसाला','New masala'],edit:['બદલો','बदलें','Edit'],gu:['ગુજરાતી નામ','गुजराती नाम','Gujarati name'],hi:['હિન્દી નામ','हिंदी नाम','Hindi name'],en:['અંગ્રેજી નામ','अंग्रेज़ी नाम','English name'],col:['રંગ','रंग','Colour'],g:['ગ્રામ','ग्राम','Grams'],price:['ભાવ (₹)','दाम (₹)','Price (₹)'],pack2:['બીજું પેકેટ (જરૂર ન હોય તો ખાલી રાખો)','दूसरा पैकेट (ज़रूरत न हो तो खाली रखें)','Second pack (leave empty if not needed)'],needP:['એક નામ, ગ્રામ અને ભાવ જરૂરી છે.','एक नाम, ग्राम और दाम ज़रूरी हैं।','A name, grams and price are needed.'],
+wa:['WhatsApp નંબર','WhatsApp नंबर','WhatsApp number'],waBad:['10 આંકડાનો WhatsApp નંબર લખો.','10 अंकों का WhatsApp नंबर लिखें।','Enter a 10-digit WhatsApp number.'],about:['બ્રાન્ડ વિશે','ब्रांड के बारे में','About the brand'],
+pub:['ગ્રાહકોને નવો ભાવ મોકલો','ग्राहकों को नए दाम भेजें','Send new prices to customers'],pubP:['આ લખાણ કૉપિ કરીને GitHub પરની catalog.json ફાઈલમાં મૂકો. તેમાં વેચાણ કે ઉધાર નથી.','यह टेक्स्ट कॉपी करके GitHub की catalog.json फ़ाइल में डालें। इसमें बिक्री या उधार नहीं है।','Copy this text into catalog.json on GitHub. It holds no sales or credit records.'],copyT:['કૉપિ કરો','कॉपी करें','Copy'],
+back:['હિસાબનો બેકઅપ','हिसाब का बैकअप','Ledger backup'],backP:['હિસાબ આ ફોનમાં જ રહે છે. દર અઠવાડિયે આ લખાણ કૉપિ કરીને સુરક્ષિત જગ્યાએ રાખો.','हिसाब इसी फ़ोन में रहता है। हर हफ़्ते यह टेक्स्ट कॉपी करके सुरक्षित जगह रखें।','The ledger lives only on this phone. Copy this text somewhere safe every week.'],rest:['બેકઅપ પાછો લાવો','बैकअप वापस लाएँ','Restore a backup'],restP:['બેકઅપનું લખાણ અહીં મૂકો. હાલનો હિસાબ બદલાઈ જશે.','बैकअप का टेक्स्ट यहाँ डालें। मौजूदा हिसाब बदल जाएगा।','Paste backup text here. It replaces the current ledger.'],restBad:['આ બેકઅપ વાંચી શકાતો નથી.','यह बैकअप पढ़ा नहीं जा सकता।','This backup cannot be read.'],
+fail:['ફોનમાં સાચવી શકાયું નથી. બેકઅપ કૉપિ કરી લો.','फ़ोन में सहेजा नहीं जा सका। बैकअप कॉपी कर लें।','Could not save on this phone. Copy a backup.'],received:['પૈસા મળ્યા','पैसे मिले','Payment received'],new:['નવો ઓર્ડર','नया ऑर्डर','New order']
+};
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const clone=o=>JSON.parse(JSON.stringify(o)),num=v=>Number(v)||0,inr=n=>'₹'+num(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const color=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#b9151b';
+// Bahar thi aavel catalog/backup ne chokkhu kare chhe.
+const cleanCat=c=>{if(!c||!Array.isArray(c.products))throw 0;const s=c.shop||{};return{sample:!!c.sample,shop:{wa:String(s.wa||'').replace(/\D/g,''),phone:String(s.phone||''),address:String(s.address||''),about:String(s.about||'')},products:c.products.map(p=>({id:String(p.id),n:[0,1,2].map(i=>String(p.n[i]||'')),c:color(p.c),packs:p.packs.map(k=>({g:num(k.g),price:num(k.price),stock:Math.max(0,num(k.stock))}))}))}};
+let S={lang:0,cart:{},me:{name:'',addr:'',note:''},cat:null,remote:null,pin:'',sales:[],pays:[]};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+let open=false,tab='sales',q='',draft={},toastT;
+const T=k=>W[k][S.lang];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch{toast(T('fail'));return false}};
+const cat=()=>S.cat||S.remote||SAMPLE;
+const nm=p=>p.n[S.lang]||p.n.find(Boolean)||'';
+const find=k=>{const i=k.lastIndexOf('|'),p=cat().products.find(p=>p.id===k.slice(0,i)),a=p?.packs.find(a=>a.g===+k.slice(i+1));return a&&{p,a}};
+const lines=o=>Object.entries(o).map(([k,n])=>({k,n,...find(k)})).filter(l=>l.a&&l.n>0);
+const sum=o=>lines(o).reduce((t,l)=>t+l.n*l.a.price,0);
+const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate()};
+const when=t=>new Date(t).toLocaleDateString(['gu-IN','hi-IN','en-IN'][S.lang],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',numberingSystem:'latn'});
+function toast(m,undo){const t=$('#toast');clearTimeout(toastT);t.innerHTML=`<span>${esc(m)}</span>`+(undo?`<button>${T('undo')}</button>`:'');if(undo)t.lastChild.onclick=()=>{undo();save();render();t.hidden=true};t.hidden=false;toastT=setTimeout(()=>t.hidden=true,undo?7000:2600)}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast(T('copied'))}catch{toast(T('nocopy'))}}
+const step=(k,n,kind,max)=>`<span class="step"><button data-${kind}="${esc(k)}" data-d="-1" aria-label="−1">−</button><b class="num">${n}</b><button data-${kind}="${esc(k)}" data-d="1" aria-label="+1" ${n>=max?'disabled':''}>+</button></span>`;
+
+function packet(p){const c=color(p.c);return`<svg viewBox="0 0 84 104" aria-hidden="true"><path d="M8 7h68l-2 44 3 47H7l3-47z" fill="${c}"/><path d="M60 7h16l-2 44 3 47H61z" fill="#000" opacity=".16"/><path d="M8 7h68v9H8z" fill="#fff" opacity=".3"/><path d="M10 11.500h64" stroke="#000" stroke-opacity=".25" stroke-dasharray="2 3"/><ellipse cx="42" cy="58" rx="26" ry="24" fill="#fff8e4"/><path d="M22 66q8-22 20-22t20 22q-20 12-40 0z" fill="${c}"/><path d="M42 44q12 0 20 22-9 6-20 6z" fill="#000" opacity=".14"/><path d="M14 20l2 74" stroke="#fff" stroke-width="3" opacity=".3"/></svg>`}
+function dabba(){
+ const ps=cat().products.slice(0,7),pos=[[200,200]];for(let i=0;i<6;i++){const a=(i*60-90)*Math.PI/180;pos.push([200+112*Math.cos(a),200+112*Math.sin(a)])}
+ const bowls=ps.map((p,i)=>{const[x,y]=pos[i],c=color(p.c);let dots='';for(let j=0;j<26;j++){const a=j*2.4,r=7*Math.sqrt(j);dots+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="${1+j%3*.5}" fill="${j%2?'#fff':'#000'}" opacity=".2"/>`}
+ return`<g class="bowl" role="button" tabindex="0" data-jump="${esc(p.id)}" aria-label="${esc(nm(p))}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle cx="4" cy="6" r="51" fill="#000" opacity=".25"/><circle class="rim" r="51" fill="url(#st)" stroke="#fff" stroke-width="1.500"/><circle r="44" fill="${c}"/><path d="M-44 0A44 44 0 0 0 31 31Q2 26-12 6T-44 0z" fill="#000" opacity=".16"/><path d="M-27-20Q-6-38 22-23 6-14-3-3-17-13-27-20z" fill="#fff" opacity=".24"/>${dots}</g>`}).join('');
+ return`<svg viewBox="0 0 400 412"><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#c3c6c9"/><stop offset="1" stop-color="#7d8388"/></linearGradient></defs><ellipse cx="207" cy="217" rx="190" ry="190" fill="#7a4a00" opacity=".35"/><circle cx="200" cy="200" r="190" fill="url(#st)"/><circle cx="200" cy="200" r="179" fill="#8d9398"/><circle cx="200" cy="200" r="174" fill="#d5d8da"/>${bowls}</svg>`}
+
+const list=()=>{const f=q.trim().toLowerCase(),ps=cat().products.filter(p=>p.n.join(' ').toLowerCase().includes(f));return ps.map(p=>`<article class="item" id="p-${esc(p.id)}">${packet(p)}<div><h3>${esc(nm(p))}</h3>${p.packs.map(a=>{const k=p.id+'|'+a.g,n=S.cart[k]||0;return`<div class="pack"><span class="num">${a.g} g &nbsp;<b>${inr(a.price)}</b></span>${a.stock<1?`<span class="soft small">${T('out')}</span>`:n?step(k,n,'cart',a.stock):`<button data-cart="${esc(k)}" data-d="1">${T('add')}</button>`}</div>`}).join('')}</div></article>`).join('')||`<p class="soft">${T('none')}</p>`};
+const V={
+shop:()=>`<section class="hero"><div><div><h1>${T('hero')}</h1><p>${T('heroP')}</p></div>${dabba()}</div></section><section class="wrap"><div class="row between"><h2>${T('all')}</h2><input id="find" class="grow" style="max-width:320px" type="search" value="${esc(q)}" placeholder="${T('find')}" aria-label="${T('find')}"></div>${cat().sample?`<p class="soft small">${T('sample')}</p>`:''}<div class="goods" id="goods">${list()}</div></section>`,
+cart:()=>{const L=lines(S.cart);if(!L.length)return`<section class="wrap stack" style="justify-items:start"><h1>${T('cart')}</h1><p>${T('empty')}</p><a class="btn main" href="#shop">${T('go')}</a></section>`;
+ const wa=cat().shop.wa;return`<section class="wrap" style="max-width:640px"><h1>${T('cart')}</h1>${L.map(l=>`<div class="line"><div><h3>${esc(nm(l.p))}</h3><span class="soft num">${l.a.g} g, ${inr(l.a.price*l.n)}</span></div>${step(l.k,l.n,'cart',l.a.stock)}</div>`).join('')}<div class="line"><h2>${T('total')}</h2><h2 class="num">${inr(sum(S.cart))}</h2></div><div class="stack" style="margin-top:18px"><label>${T('name')}<input id="me-name" data-me="name" autocomplete="name" value="${esc(S.me.name)}"></label><label>${T('addr')}<textarea id="me-addr" data-me="addr" rows="2" autocomplete="street-address">${esc(S.me.addr)}</textarea></label><label>${T('note')}<input id="me-note" data-me="note" value="${esc(S.me.note)}"></label>${wa?`<a id="walink" class="btn main wide" target="_blank" rel="noopener" href="${waUrl()}">${T('send')}</a><p class="soft small">${T('sendP')}</p>`:`<p>${T('noWa')}</p>`}<div class="row"><button class="grow" data-act="copyorder">${T('copy')}</button><button class="grow" data-act="clear">${T('clear')}</button></div></div></section>`},
+brand:()=>{const s=cat().shop;return`<section class="hero"><div><div><h1>${T('aboutH')}</h1><p>${esc(s.about||T('aboutP'))}</p></div><div class="row" style="justify-content:center">${cat().products.slice(0,3).map(p=>`<span style="width:92px">${packet(p)}</span>`).join('')}</div></div></section><section class="wrap goods" style="gap:32px"><div class="stack" style="align-content:start"><h2>${T('contact')}</h2>${s.wa||s.phone||s.address?`${s.wa?`<p>WhatsApp<br><a class="red num" target="_blank" rel="noopener" href="https://wa.me/${s.wa}"><b>+${s.wa}</b></a></p>`:''}${s.phone?`<p>${T('phone')}<br><a class="red num" href="tel:${esc(s.phone.replace(/[^\d+]/g,''))}"><b>${esc(s.phone)}</b></a></p>`:''}${s.address?`<p>${T('addr')}<br><b>${esc(s.address)}</b></p>`:''}`:`<p>${T('noContact')}</p>`}</div><div class="stack" style="align-content:start"><h2>${T('how')}</h2><ol style="margin:0;padding-left:22px"><li>${T('h1')}</li><li>${T('h2')}</li><li>${T('h3')}</li></ol><p class="soft small">${T('priv')}</p><a class="btn" style="justify-self:start" href="#khata">${T('keeper')}</a></div></section>`},
+khata:()=>{if(!open)return`<section class="wrap" style="max-width:420px"><form class="stack" id="pinf"><h1>${T('khata')}</h1><label>${S.pin?T('enter'):T('newPin')}<input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></label>${S.pin?'':`<p class="soft small">${T('pinP')}</p>`}<p class="red" id="err" role="alert"></p><button class="main">${T('open')}</button></form></section>`;
+ const now=new Date(),td=S.sales.filter(s=>day(s.t)===day(now)),mo=S.sales.filter(s=>{const d=new Date(s.t);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear()}),tot=a=>a.reduce((t,s)=>t+s.total,0),due=dues(),low=S.cat.products.flatMap(p=>p.packs).filter(a=>a.stock<=5).length;
+ return`<section class="wrap stack"><div class="row between"><h1>${T('khata')}</h1><button data-act="lock">${T('lock')}</button></div><div class="figs">${[['today',inr(tot(td))],['month',inr(tot(mo))],['due',inr(due.reduce((t,d)=>t+d[1],0))],['low',low]].map(([k,v])=>`<div><div class="big num">${v}</div>${T(k)}</div>`).join('')}</div><button class="main wide" data-act="sale">${T('newSale')}</button><div class="tabs">${['sales','credit','stock','products','settings'].map(t=>`<button data-tab="${t}" aria-pressed="${t===tab}">${T(t)}</button>`).join('')}</div><div>${K[tab]()}</div></section>`}
+};
+const dues=()=>{const m=new Map();for(const s of S.sales)if(s.total>s.paid)m.set(s.who,(m.get(s.who)||0)+s.total-s.paid);for(const p of S.pays)m.set(p.who,(m.get(p.who)||0)-p.amt);return[...m].map(([w,a])=>[w,Math.round(a*100)/100]).filter(d=>d[1]>0).sort((a,b)=>b[1]-a[1])};
+const K={
+sales:()=>{const L=[...S.sales.map(s=>({...s,y:'s'})),...S.pays.map(p=>({...p,y:'p'}))].sort((a,b)=>b.t-a.t).slice(0,200);return L.map(s=>s.y==='s'?`<div class="line"><div><b>${esc(s.who||T('walk'))}</b> <span class="soft small">${when(s.t)}</span><br><span class="small">${s.items.map(i=>`${esc(i.n[S.lang]||i.n.find(Boolean))} ${i.g}g × ${i.q}`).join(', ')}</span>${s.total>s.paid?`<br><span class="red small">${T('credit')} ${inr(s.total-s.paid)}</span>`:''}</div><div style="text-align:right"><b class="num">${inr(s.total)}</b><br><button class="small" data-del="${s.id}">${T('del')}</button></div></div>`:`<div class="line"><div><b>${esc(s.who)}</b> <span class="soft small">${when(s.t)}</span><br><span class="small">${T('received')}</span></div><div style="text-align:right"><b class="num">+${inr(s.amt)}</b><br><button class="small" data-delpay="${s.id}">${T('del')}</button></div></div>`).join('')||`<p class="soft">${T('noSales')}</p>`},
+credit:()=>dues().map(([w,a])=>`<div class="line"><div><b>${esc(w)}</b><br><span class="red num">${inr(a)}</span></div><button data-recv="${esc(w)}">${T('receive')}</button></div>`).join('')||`<p class="soft">${T('noDue')}</p>`,
+stock:()=>S.cat.products.flatMap(p=>p.packs.map(a=>`<div class="line"><label for="st-${esc(p.id)}-${a.g}"><b>${esc(nm(p))}</b> <span class="num">${a.g} g</span>${a.stock<=5?`<br><span class="red small">${T('low')}</span>`:''}</label><span class="row" style="flex-wrap:nowrap"><input id="st-${esc(p.id)}-${a.g}" style="width:88px" type="number" min="0" inputmode="numeric" data-stock="${esc(p.id+'|'+a.g)}" value="${a.stock}"><span class="soft small">${T('packets')}</span></span></div>`)).join(''),
+products:()=>`<button data-prod="">${T('addP')}</button>`+S.cat.products.map(p=>`<div class="line"><span class="row"><span style="width:36px">${packet(p)}</span><span><b>${esc(nm(p))}</b><br><span class="soft small num">${p.packs.map(a=>a.g+' g '+inr(a.price)).join(', ')}</span></span></span><button data-prod="${esc(p.id)}">${T('edit')}</button></div>`).join(''),
+settings:()=>{const s=S.cat.shop;return`<form id="shopf" class="stack" style="max-width:560px"><label>${T('wa')}<input id="s-wa" type="tel" value="${esc(s.wa)}" placeholder="98XXXXXXXX"></label><label>${T('phone')}<input id="s-phone" type="tel" value="${esc(s.phone)}"></label><label>${T('addr')}<textarea id="s-address" rows="2">${esc(s.address)}</textarea></label><label>${T('about')}<textarea id="s-about" rows="3">${esc(s.about)}</textarea></label><p class="red" id="err" role="alert"></p><button class="main">${T('save')}</button></form><div class="stack" style="max-width:560px;margin-top:32px"><h2>${T('pub')}</h2><p>${T('pubP')}</p><textarea id="pubt" rows="3" readonly>${esc(JSON.stringify(pubCat()))}</textarea><button data-copy="pubt">${T('copyT')}</button><h2 style="margin-top:16px">${T('back')}</h2><p>${T('backP')}</p><textarea id="backt" rows="3" readonly>${esc(JSON.stringify({v:1,cat:S.cat,sales:S.sales,pays:S.pays}))}</textarea><button data-copy="backt">${T('copyT')}</button><label>${T('rest')}<br><span class="soft small">${T('restP')}</span><textarea id="restt" rows="3"></textarea></label><button data-act="restore">${T('rest')}</button></div>`}
+};
+const pubCat=()=>({...S.cat,products:S.cat.products.map(p=>({...p,packs:p.packs.map(a=>({g:a.g,price:a.price,stock:a.stock>0?99:0}))}))});
+const orderText=()=>[`*Reevoo Masala* - ${T('new')}`,...lines(S.cart).map(l=>`${nm(l.p)} ${l.a.g}g × ${l.n} = ${inr(l.n*l.a.price)}`),`*${T('total')}: ${inr(sum(S.cart))}*`,...['name','addr','note'].filter(k=>S.me[k].trim()).map(k=>`${T(k)}: ${S.me[k].trim()}`)].join('\n');
+function waUrl(){return`https://wa.me/${cat().shop.wa}?text=${encodeURIComponent(orderText())}`}
+const I={shop:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6"/>',cart:'<path d="M5 8h14l1 13H4zM8 10V7a4 4 0 0 1 8 0v3"/>',brand:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/>',khata:'<path d="M5 3h13a1 1 0 0 1 1 1v17H6a2 2 0 0 1-2-2V4M8 8h7M8 12h7"/>'};
+const route=()=>{const h=location.hash.slice(1);return V[h]?h:'shop'};
+function render(){
+ const r=route(),n=lines(S.cart).reduce((t,l)=>t+l.n,0),y=scrollY;document.documentElement.lang=['gu','hi','en'][S.lang];
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lang===S.lang));
+ $('#view').innerHTML=V[r]();
+ $('#nav').innerHTML=['shop','cart','brand',...(S.pin?['khata']:[])].map(k=>`<a href="#${k}" ${k===r?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${T(k)}${k==='cart'&&n?`<i>${n}</i>`:''}</a>`).join('');
+ scrollTo(0,y)}
+function dialog(html,ok){const d=$('#dlg');d.innerHTML=`<form class="stack">${html}<p class="red" id="derr" role="alert"></p><div class="row"><button type="button" class="grow" data-act="close">${T('cancel')}</button><button class="main grow">${T('save')}</button></div></form>`;d.querySelector('form').onsubmit=e=>{e.preventDefault();const m=ok();if(m){$('#derr').textContent=m;return}d.close();if(save())toast(T('saved'));render()};if(!d.open)d.showModal()}
+const saleRows=()=>S.cat.products.flatMap(p=>p.packs.map(a=>{const k=p.id+'|'+a.g;return`<div class="pack"><span>${esc(nm(p))} <span class="soft num">${a.g} g, ${inr(a.price)}</span></span>${a.stock<1?`<span class="soft small">${T('out')}</span>`:step(k,draft[k]||0,'draft',a.stock)}</div>`})).join('');
+const saleTotal=()=>$('#d-total').textContent=inr(Math.max(0,sum(draft)-num($('#d-disc').value)));
+function newSale(){draft={};dialog(`<h2>${T('newSale')}</h2><div id="d-rows">${saleRows()}</div><label>${T('cust')}<input id="d-who" list="whos" autocomplete="off"></label><datalist id="whos">${[...new Set(S.sales.map(s=>s.who).filter(Boolean))].map(w=>`<option value="${esc(w)}">`).join('')}</datalist><div class="row" style="align-items:start"><label class="grow">${T('disc')}<input id="d-disc" type="number" min="0" step="any" inputmode="decimal"></label><label class="grow">${T('paid')}<input id="d-paid" type="number" min="0" step="any" inputmode="decimal"></label></div><p class="soft small">${T('full')}</p><div class="row between"><h2>${T('total')}</h2><h2 id="d-total" class="num">₹0</h2></div>`,()=>{
+ const L=lines(draft),disc=num($('#d-disc').value),total=sum(draft)-disc,pv=$('#d-paid').value,paid=pv===''?total:num(pv),who=$('#d-who').value.trim();
+ if(!L.length)return T('pick');if(disc<0||total<0||paid<0||paid>total)return T('badNum');if(paid<total&&!who)return T('needName');
+ L.forEach(l=>l.a.stock-=l.n);S.sales.push({id:uid(),t:Date.now(),who,items:L.map(l=>({k:l.k,n:l.p.n,g:l.a.g,q:l.n,price:l.a.price})),disc,total,paid});tab='sales'});
+ $('#d-disc').oninput=saleTotal}
+function editProd(id){const p=S.cat.products.find(p=>p.id===id),a=p?.packs[0],b=p?.packs[1];
+ const pk=(i,x)=>`<div class="row"><label class="grow">${T('g')}<input id="g${i}" type="number" min="1" inputmode="numeric" value="${x?.g??''}"></label><label class="grow">${T('price')}<input id="r${i}" type="number" min="0" step="any" inputmode="decimal" value="${x?.price??''}"></label></div>`;
+ dialog(`<h2>${p?esc(nm(p)):T('addP')}</h2>${['gu','hi','en'].map((k,i)=>`<label>${T(k)}<input id="n${i}" value="${esc(p?.n[i]||'')}"></label>`).join('')}<label>${T('col')}<input id="pc" type="color" value="${p?color(p.c):'#c3171d'}" style="padding:4px"></label>${pk(1,a)}<p class="soft small">${T('pack2')}</p>${pk(2,b)}${p?`<button type="button" class="red" data-delprod="${esc(id)}">${T('del')}</button>`:''}`,()=>{
+ const n=[0,1,2].map(i=>$('#n'+i).value.trim()),old=p?.packs||[],packs=[1,2].map(i=>[num($('#g'+i).value),num($('#r'+i).value),old[i-1]]).filter(x=>x[0]>0&&x[1]>0).map(([g,price,o])=>({g,price,stock:o?.stock||0}));
+ if(!n.some(Boolean)||!packs.length||(packs[1]&&packs[0].g===packs[1].g))return T('needP');packs.push(...old.slice(2));
+ const v={id:p?.id||uid(),n,c:$('#pc').value,packs};if(p)Object.assign(p,v);else S.cat.products.push(v);S.cat.sample=false})}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,[data-jump]');if(!b)return;const d=b.dataset;
+ if(d.lang!==undefined){S.lang=+d.lang;save();render()}
+ else if(d.jump)document.getElementById('p-'+d.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+ else if(d.cart||d.draft){const k=d.cart||d.draft,o=d.cart?S.cart:draft,f=find(k),n=Math.max(0,Math.min(f?.a.stock||0,(o[k]||0)+ +d.d));if(n)o[k]=n;else delete o[k];
+  if(d.cart){save();render()}else{$('#d-rows').innerHTML=saleRows();saleTotal()}
+  const sel=d.cart?'cart':'draft',m=[...document.querySelectorAll(`[data-${sel}]`)].filter(x=>x.dataset[sel]===k&&!x.disabled);(m.find(x=>x.dataset.d===d.d)||m[0])?.focus({preventScroll:true})}
+ else if(d.tab){tab=d.tab;render()}
+ else if(d.prod!==undefined)editProd(d.prod);
+ else if(d.copy){const t=$('#'+d.copy);t.select();copy(t.value)}
+ else if(d.del){const i=S.sales.findIndex(s=>s.id===d.del),s=S.sales[i];if(!s)return;const mv=x=>s.items.forEach(l=>{const f=find(l.k);if(f)f.a.stock=Math.max(0,f.a.stock+x*l.q)});S.sales.splice(i,1);mv(1);save();render();toast(T('deleted'),()=>{S.sales.splice(i,0,s);mv(-1)})}
+ else if(d.delpay){const i=S.pays.findIndex(s=>s.id===d.delpay),s=S.pays[i];if(!s)return;S.pays.splice(i,1);save();render();toast(T('deleted'),()=>S.pays.splice(i,0,s))}
+ else if(d.delprod){const i=S.cat.products.findIndex(p=>p.id===d.delprod),p=S.cat.products[i];S.cat.products.splice(i,1);$('#dlg').close();save();render();toast(T('deleted'),()=>S.cat.products.splice(i,0,p))}
+ else if(d.recv!==undefined){const who=d.recv,max=dues().find(x=>x[0]===who)?.[1]||0;dialog(`<h2>${esc(who)}</h2><p>${T('due')}: <b class="num">${inr(max)}</b></p><label>${T('amt')}<input id="r-amt" type="number" min="0" step="any" inputmode="decimal" value="${max}"></label>`,()=>{const a=num($('#r-amt').value);if(a<=0||a>max)return T('badNum');S.pays.push({id:uid(),t:Date.now(),who,amt:a})})}
+ else if(d.act==='sale')newSale();
+ else if(d.act==='close')$('#dlg').close();
+ else if(d.act==='lock'){open=false;location.hash='shop'}
+ else if(d.act==='copyorder')copy(orderText());
+ else if(d.act==='clear'){const o=S.cart;S.cart={};save();render();toast(T('cleared'),()=>S.cart=o)}
+ else if(d.act==='restore'){try{const o=JSON.parse($('#restt').value),old=[S.cat,S.sales,S.pays];if(!Array.isArray(o.sales)||!Array.isArray(o.pays))throw 0;
+  const c=cleanCat(o.cat),str=v=>String(v??''),id=v=>str(v).replace(/\W/g,'');
+  const sales=o.sales.map(s=>({id:id(s.id),t:num(s.t),who:str(s.who),disc:num(s.disc),total:num(s.total),paid:num(s.paid),items:s.items.map(i=>({k:str(i.k),n:[0,1,2].map(j=>str(i.n[j])),g:num(i.g),q:num(i.q),price:num(i.price)}))})),pays=o.pays.map(p=>({id:id(p.id),t:num(p.t),who:str(p.who),amt:num(p.amt)}));
+  S.cat=c;S.sales=sales;S.pays=pays;save();render();toast(T('saved'),()=>[S.cat,S.sales,S.pays]=old)}catch{toast(T('restBad'))}}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.jump){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='find'){q=t.value;$('#goods').innerHTML=list()}else if(t.dataset.me){S.me[t.dataset.me]=t.value;save();const a=$('#walink');if(a)a.href=waUrl()}});
+document.addEventListener('change',e=>{const k=e.target.dataset?.stock;if(k){const f=find(k);if(f){f.a.stock=Math.max(0,Math.floor(num(e.target.value)));save();render();toast(T('saved'))}}});
+document.addEventListener('submit',e=>{
+ if(e.target.id==='pinf'){e.preventDefault();const v=$('#pin').value;if(!/^\d{4}$/.test(v)){$('#err').textContent=T('four');return}if(S.pin&&S.pin!==v){$('#err').textContent=T('bad');return}if(!S.pin){S.pin=v;S.cat=clone(cat())}open=true;save();render()}
+ if(e.target.id==='shopf'){e.preventDefault();let w=$('#s-wa').value.replace(/\D/g,'').replace(/^0+/,'');if(w.length===10)w='91'+w;if(w&&(w.length<11||w.length>15)){$('#err').textContent=T('waBad');return}S.cat.shop={wa:w,phone:$('#s-phone').value.trim(),address:$('#s-address').value.trim(),about:$('#s-about').value.trim()};save();render();toast(T('saved'))}
+});
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+render();
+if(REMOTE.startsWith('https://'))fetch(REMOTE,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{S.remote=cleanCat(c);save();if(!S.cat&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName))render()}).catch(()=>{});
+}
+</script>
+</body>
+</html>

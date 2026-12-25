@@ -1,0 +1,158 @@
+{
+ "sample": true,
+ "shop": {
+  "wa": "",
+  "phone": "",
+  "address": "",
+  "about": ""
+ },
+ "products": [
+  {
+   "id": "haldar",
+   "n": [
+    "હળદર",
+    "हल्दी",
+    "Turmeric"
+   ],
+   "c": "#f0a500",
+   "packs": [
+    {
+     "g": 100,
+     "price": 40,
+     "stock": 99
+    },
+    {
+     "g": 250,
+     "price": 95,
+     "stock": 99
+    }
+   ]
+  },
+  {
+   "id": "marchu",
+   "n": [
+    "કાશ્મીરી મરચું",
+    "कश्मीरी मिर्च",
+    "Kashmiri chilli"
+   ],
+   "c": "#c3171d",
+   "packs": [
+    {
+     "g": 100,
+     "price": 75,
+     "stock": 99
+    },
+    {
+     "g": 250,
+     "price": 180,
+     "stock": 99
+    }
+   ]
+  },
+  {
+   "id": "dhanajeeru",
+   "n": [
+    "ધાણાજીરું",
+    "धनिया-जीरा",
+    "Coriander cumin"
+   ],
+   "c": "#a77b3b",
+   "packs": [
+    {
+     "g": 100,
+     "price": 45,
+     "stock": 99
+    },
+    {
+     "g": 250,
+     "price": 105,
+     "stock": 99
+    }
+   ]
+  },
+  {
+   "id": "garam",
+   "n": [
+    "ગરમ મસાલો",
+    "गरम मसाला",
+    "Garam masala"
+   ],
+   "c": "#6d3a20",
+   "packs": [
+    {
+     "g": 50,
+     "price": 60,
+     "stock": 99
+    },
+    {
+     "g": 100,
+     "price": 115,
+     "stock": 99
+    }
+   ]
+  },
+  {
+   "id": "cha",
+   "n": [
+    "ચાનો મસાલો",
+    "चाय मसाला",
+    "Tea masala"
+   ],
+   "c": "#94602f",
+   "packs": [
+    {
+     "g": 50,
+     "price": 70,
+     "stock": 99
+    },
+    {
+     "g": 100,
+     "price": 135,
+     "stock": 99
+    }
+   ]
+  },
+  {
+   "id": "pavbhaji",
+   "n": [
+    "પાવભાજી મસાલો",
+    "पाव भाजी मसाला",
+    "Pav bhaji masala"
+   ],
+   "c": "#d9531e",
+   "packs": [
+    {
+     "g": 50,
+     "price": 45,
+     "stock": 99
+    },
+    {
+     "g": 100,
+     "price": 85,
+     "stock": 99
+    }
+   ]
+  },
+  {
+   "id": "undhiyu",
+   "n": [
+    "ઊંધિયાનો મસાલો",
+    "उंधियू मसाला",
+    "Undhiyu masala"
+   ],
+   "c": "#6f8a2e",
+   "packs": [
+    {
+     "g": 50,
+     "price": 50,
+     "stock": 99
+    },
+    {
+     "g": 100,
+     "price": 95,
+     "stock": 99
+    }
+   ]
+  }
+ ]
+}
